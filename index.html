@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>💘 Valentýn?</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4d6d, #ffb3c6);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: pop 1s ease;
+      width: 90%;
+      max-width: 450px;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 { font-size: 2.5em; margin-bottom: 10px; }
+
+    p { font-size: 1.2em; color: #555; }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      font-size: 1.1em;
+      padding: 12px 25px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: #ddd;
+      position: absolute;
+    }
+
+    .hearts span {
+      position: absolute;
+      color: rgba(255,255,255,0.7);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>💌 Budeš můj Valentýn?</h1>
+    <p>Spinkací Princezno ❤️</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">Ano 💖</button>
+      <button class="no" id="noBtn">Ne 🙈</button>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+	
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 800 - 400;
+      const y = Math.random() * 400 - 400;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function yesClick() {
+      document.getElementById("card").innerHTML = `
+        <h1>🎉 YES 🎉</h1>
+        <p>Oficiálně můj Valentýn 💖</p>
+        <img 
+          src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjliOHIxMDljbGd5cGJhMmdrejZkdTA1ZzhiYnR6eHpkN3JmMmc5aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/gXXFrjHFJIMoqKr8UT/giphy.gif"
+          alt="Tancující kočky"
+          style="width: 100%; max-width: 350px; margin-top: 25px; border-radius: 15px;"
+        >
+        <p style="margin-top: 15px; font-size:1.3em;">ezzzz</p>
+      `;
+      createHearts();
+    }
+
+    function createHearts() {
+      const hearts = document.getElementById("hearts");
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("span");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        hearts.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
